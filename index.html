@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIARTstudio + 日本語 v0707-1700 | aiartwithjp</title>
+    <title>AIARTstudio + 日本語 v0707-1720 | aiartwithjp</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/exifreader@4.23.0/dist/exif-reader.min.js"></script>
@@ -226,7 +226,7 @@
     <div style="text-align:center;padding:6px 0 4px">
         <span style="display:inline-block;padding:4px 16px;background:linear-gradient(135deg,#1a0533,#2d1b69,#4a1a8a);border-radius:20px;border:1px solid rgba(139,92,246,0.4);box-shadow:0 2px 12px rgba(139,92,246,0.2)">
             <span style="font-size:0.8rem;font-weight:800;background:linear-gradient(135deg,#c084fc,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent">🌙 aiartwithjp</span>
-            <span style="font-size:0.45rem;color:#fbbf24;margin-left:6px;font-weight:700;background:rgba(251,191,36,0.15);padding:2px 6px;border-radius:8px" id="verBadge">v0707-1700</span>
+            <span style="font-size:0.45rem;color:#fbbf24;margin-left:6px;font-weight:700;background:rgba(251,191,36,0.15);padding:2px 6px;border-radius:8px" id="verBadge">v0707-1720</span>
         </span>
     </div>
     <div class="mode-tabs" style="margin-top:0">
@@ -1421,7 +1421,7 @@
             <div class="card">
                 <h2>📊 진행</h2>
                 <div class="pcon"><div class="ptxt" id="ptxt">대기중...</div><div class="pbar"><div class="pfill" id="pfill"></div></div></div>
-                <div class="logc" id="logc"><div class="log info">🎨 AIARTstudio v0707-1700 - 🔓 Krea 세션가드 자동복구형 개선 (새 키 즉시 해제 + 3분 자동 재시도, 새로고침 불필요) | Fable 5/Krea 2/EXIF리더 유지</div></div>
+                <div class="logc" id="logc"><div class="log info">🎨 AIARTstudio v0707-1720 - 🩺 Fable 5 빈응답 수정 (thinking 블록 파싱) + Krea 에러 실체 노출 ([object Object] 박멸·422 상세) + Opus 4.8 (직접 claude-opus-4-8 + OpenRouter $5)</div></div>
             </div>
         </div>
         
@@ -1433,7 +1433,7 @@
 <div id="metaModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:99998;justify-content:center;align-items:center" onclick="if(event.target===this)closeMetaReader()">
     <div style="background:#0f172a;border:1px solid #0e7490;border-radius:12px;width:94%;max-width:760px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column" onclick="event.stopPropagation()">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1e293b">
-            <h3 style="color:#22d3ee;margin:0;font-size:0.85rem">🔍 EXIF Reader <span style="font-size:0.5rem;color:#0e7490;font-weight:400">v0707-1700</span></h3>
+            <h3 style="color:#22d3ee;margin:0;font-size:0.85rem">🔍 EXIF Reader <span style="font-size:0.5rem;color:#0e7490;font-weight:400">v0707-1720</span></h3>
             <button onclick="closeMetaReader()" style="background:#334155;border:none;border-radius:6px;color:#fff;width:28px;height:28px;cursor:pointer;font-size:1rem">✕</button>
         </div>
         <div id="metaDrop" style="margin:14px 16px;padding:24px;border:2px dashed #0e7490;border-radius:10px;text-align:center;color:#94a3b8;cursor:pointer;transition:all .15s;background:rgba(14,116,144,0.05)">
@@ -3808,7 +3808,10 @@ async function callTextChatAnthropic(ai, system, msgs, prefill) {
         if (!r.ok) throw new Error(`Claude ${r.status}`);
         const d = await r.json();
         if (d.error) throw new Error(d.error.message);
-        return d.content[0].text;
+        // Fable 5 등 thinking 상시 모델: content가 [thinking, text] 구조 → text 블록만 추출
+        const txt = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+        if (!txt) throw new Error('텍스트 블록 없음 (thinking 전용 응답 - Fable 등 추론 모델은 max_tokens 상향 필요할 수 있음)');
+        return txt;
     } catch(e) {
         throw new Error(`Claude: ${e.message}`);
     }
@@ -4751,7 +4754,7 @@ td{padding:4px;border-bottom:1px solid #1e293b;font-size:11px}.section{color:#ff
 .note{background:#1e1b4b;border:1px solid #ffd70040;border-radius:6px;padding:10px;margin:8px 0;font-size:12px;line-height:1.6}
 .note strong{color:#ffd700}
 </style></head><body>
-<h1>💰 AIARTstudio v0707-1700 모델 가격표</h1>
+<h1>💰 AIARTstudio v0707-1720 모델 가격표</h1>
 <p style="text-align:center;color:#94a3b8;font-size:11px;margin-bottom:10px">환율: $1 = ₩1,450 | 2026.05 기준 | 싱가포르(International) 엔드포인트</p>
 <h2 style="color:#8b5cf6;font-size:14px;margin:8px 0">🧠 텍스트 AI 모델</h2>
 <table><tr><th>모델</th><th>제공</th><th>Input $/1M</th><th>Output $/1M</th><th>비고</th></tr>
@@ -4817,7 +4820,7 @@ td{padding:4px;border-bottom:1px solid #1e293b;font-size:11px}.section{color:#ff
 🐉 이미지: <strong style="color:#a78bfa">Qwen Image Plus</strong> (장당 ₩29) + <strong style="color:#a78bfa">Qwen Image Max</strong> (장당 ₩109, 최고 퀄)<br>
 → 총 <strong style="color:#ffd700">월 ₩36,250</strong>으로 최강속도 + 프로급 AI 아트 워크플로우! 👊
 </div>
-<p style="text-align:center;color:#475569;font-size:10px;margin-top:12px">AIARTstudio v0707-1700 | 가격은 수시 변동 가능</p>
+<p style="text-align:center;color:#475569;font-size:10px;margin-top:12px">AIARTstudio v0707-1720 | 가격은 수시 변동 가능</p>
 </body></html>`);
     w.document.close();
 }
@@ -5641,7 +5644,8 @@ const TEXT_PROVIDERS = {
     ]},
     anthropic: { name:'🧠 Claude', color:'anthropic', nsfw:'no', models:[
         {id:'ant-fable5',name:'Fable 5 🏛️',m:'claude-fable-5',tag:'best',nsfw:false},
-        {id:'ant-opus46',name:'Opus 4.6',m:'claude-opus-4-6',tag:'hot',nsfw:false},
+        {id:'ant-opus48',name:'Opus 4.8',m:'claude-opus-4-8',tag:'hot',nsfw:false},
+        {id:'ant-opus46',name:'Opus 4.6',m:'claude-opus-4-6',nsfw:false},
         {id:'ant-opus',name:'Opus 4',m:'claude-opus-4-20250514',tag:'hot',nsfw:false},
         {id:'ant-sonnet45',name:'Sonnet 4.5',m:'claude-sonnet-4-5-20250929',tag:'new',nsfw:false},
         {id:'ant-sonnet',name:'Sonnet 4',m:'claude-sonnet-4-20250514',nsfw:false},
@@ -5680,6 +5684,7 @@ const TEXT_PROVIDERS = {
         // ★★ 프리미엄 ($2.5+) — 최고 성능
         {id:'or-g54',name:'GPT-5.4 $2.5',m:'openai/gpt-5.4',tag:'best',nsfw:false},
         {id:'or-fable5',name:'Claude Fable 5 $10 🏛️',m:'anthropic/claude-fable-5',tag:'best',nsfw:false},
+        {id:'or-opus48',name:'Claude Opus 4.8 $5',m:'anthropic/claude-opus-4.8',tag:'hot',nsfw:false},
         {id:'or-c46s',name:'Claude Sonnet 4.6 $3',m:'anthropic/claude-sonnet-4-6-20250514',tag:'hot',nsfw:false},
         {id:'or-grok3',name:'Grok 3 $3',m:'x-ai/grok-3-beta',tag:'hot',nsfw:true},
         {id:'or-gemini31p',name:'Gemini 3.1 Pro $2.5',m:'google/gemini-3.1-pro',tag:'best',nsfw:false},
@@ -7201,7 +7206,10 @@ async function callAnthropic(p, m) {
         if (!r.ok) throw new Error(`Claude ${r.status}`);
         const d = await r.json(); 
         if(d.error) throw new Error(d.error.message); 
-        return d.content[0].text; 
+        // Fable 5 등 thinking 상시 모델 대응: text 블록만 추출
+        const txt = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+        if (!txt) throw new Error('텍스트 블록 없음 (thinking 전용 응답 - Fable 등 추론 모델은 max_tokens 상향 필요할 수 있음)');
+        return txt;
     } catch(e) {
         throw new Error(`Claude CORS 제한 - OpenRouter 사용 권장: ${e.message}`);
     }
@@ -7792,7 +7800,10 @@ async function genKrea(prompt, model) {
             }
             break;
         }
-        const errMsg = createData.error?.message || createData.message || '';
+        // 에러 형태 제각각 (문자열/객체/detail 배열) → 전부 문자열로 평탄화 ([object Object] 박멸)
+        let errMsg = createData?.error?.message || createData?.message || createData?.detail || createData?.error || '';
+        if (typeof errMsg !== 'string') errMsg = JSON.stringify(errMsg);
+        if (!errMsg && createData && Object.keys(createData).length) errMsg = JSON.stringify(createData).substring(0, 300);
         // ★ 402 또는 balance 메시지 감지 → 세션 비활성화 + 토스트 1회
         if (createResponse.status === 402 || /balance|payment.required/i.test(errMsg)) {
             window.__kreaDisabledSession = true;
@@ -7801,6 +7812,9 @@ async function genKrea(prompt, model) {
             if (typeof showKreaInsufficientToast === 'function') showKreaInsufficientToast();
             if (typeof log === 'function') log('💳 Krea API 잔액 부족 감지 → 3분간 호출 차단 (새 키 저장 시 즉시 해제 / 충전: krea.ai/dashboard)', 'err');
             throw new Error('💳 Krea 잔액 부족 - 충전 필요 (Pro 구독 ≠ API 잔액)');
+        }
+        if (createResponse.status === 422) {
+            throw new Error(`Krea(${kreaModel}) 422 요청검증실패: ${errMsg || '상세 없음'}`);
         }
         if (errMsg.includes('not found') || errMsg.includes('Not Found') || errMsg.includes('Endpoint') || createResponse.status === 404 || createResponse.status === 400) {
             log(`⚠️ Krea ${ep} → ${createResponse.status}, 다음 경로 시도...`, 'warn');
@@ -9603,7 +9617,7 @@ async function downloadGalleryZip() {
         total: total,
         included: ok,
         excluded: fail,
-        app_version: 'v0707-1700',
+        app_version: 'v0707-1720',
         items: metaList
     }, null, 2));
     
@@ -12647,7 +12661,7 @@ init();
 </script>
 <footer style="text-align:center;padding:8px;font-size:0.38rem;color:rgba(255,255,255,0.25);border-top:1px solid rgba(255,255,255,0.05);margin-top:10px">
     <p id="exchangeRateInfo" style="font-size:0.4rem;color:#fbbf24;margin-bottom:4px">💱 환율 로딩 중...</p>
-    <p>AIARTstudio v0707-1700 (20260707-1700) Personal Edition • Client-side multi-AI creative tool.</p>
+    <p>AIARTstudio v0707-1720 (20260707-1720) Personal Edition • Client-side multi-AI creative tool.</p>
     <p>Users are responsible for complying with each AI service's terms of service. No API keys are transmitted to or stored by AIARTstudio.</p>
     <p>Generated content ownership is subject to each AI provider's terms. © 2025 AIARTstudio</p>
 </footer>
