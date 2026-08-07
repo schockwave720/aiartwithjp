@@ -1286,11 +1286,10 @@
                         <h3 style="color:var(--gem)">💎 Gemini Image</h3>
                         <div class="srow"><label>모델:</label>
                             <select id="gemModel">
-                                <!-- Gemini 3 Pro Image supports higher‑fidelity output; set as default -->
-                                <option value="gemini-3-pro-image-preview" selected>Gemini 3 Pro 🚀</option>
-                                <option value="gemini-2.5-flash-image">Gemini 2.5 Flash 💨</option>
-                                <option value="imagen-4.0-generate-001">Imagen 4.0 Standard</option>
-                                <option value="imagen-4.0-fast-generate-001">Imagen 4.0 Fast 💨</option>
+                                <!-- 2026-08 감사: Imagen 전 모델 2026-08-17 서비스 종료 → Nano Banana(GA)로 교체 -->
+                                <option value="gemini-3-pro-image" selected>NanoBanana Pro (Gemini 3 Pro) 🚀</option>
+                                <option value="gemini-3.1-flash-image">NanoBanana 2 (3.1 Flash) 🍌</option>
+                                <option value="gemini-3.1-flash-lite-image">NanoBanana 2 Lite 💨</option>
                             </select>
                         </div>
                         <div class="srow"><label>비율:</label>
@@ -5607,9 +5606,10 @@ const TEXT_PROVIDERS = {
         {id:'cb-glm47',name:'GLM 4.7 355B (1000t/s) ⚠Preview',m:'zai-glm-4.7',tag:'hot',nsfw:true},
     ]},
     gemini: { name:'💎 Gemini', color:'gemini', nsfw:'no', models:[
+        // 2026-08 감사: 3.6 Flash / 3.5 Flash-Lite GA 전환
         {id:'gem31p', name:'Gemini 3.1 Pro',  m:'gemini-3.1-pro-preview',   tag:'best',nsfw:false},
-        {id:'gem3f',  name:'Gemini 3 Flash', m:'gemini-3-flash-preview', tag:'hot',nsfw:false},
-        {id:'gem31fl',name:'Gemini 3.1 Flash-Lite', m:'gemini-3.1-flash-lite-preview', tag:'fast',nsfw:false},
+        {id:'gem36f', name:'Gemini 3.6 Flash', m:'gemini-3.6-flash', tag:'hot',nsfw:false},
+        {id:'gem35fl',name:'Gemini 3.5 Flash-Lite', m:'gemini-3.5-flash-lite', tag:'fast',nsfw:false},
     ]},
     groq: { name:'🚀 Groq', color:'groq', nsfw:'yes', models:[
         {id:'grq-gptoss120',name:'GPT-OSS 120B (500t/s)',m:'openai/gpt-oss-120b',tag:'best',nsfw:true},
@@ -5624,30 +5624,29 @@ const TEXT_PROVIDERS = {
         {id:'sn-qwen32',name:'Qwen 2.5 72B',m:'Qwen2.5-72B-Instruct',nsfw:true},
     ]},
     deepseek: { name:'💰 DeepSeek', color:'deepseek', nsfw:'yes', models:[
-        {id:'ds-r1',name:'R1 Reasoner',m:'deepseek-reasoner',tag:'best',nsfw:true},
-        {id:'ds-v3',name:'V3 Chat',m:'deepseek-chat',tag:'hot',nsfw:true},
-        {id:'ds-r1d',name:'R1 Distill 70B',m:'deepseek-r1-distill-llama-70b',tag:'fast',nsfw:true},
+        // ⚠ 2026-07-24부로 deepseek-chat / deepseek-reasoner 완전 폐기 → V4 강제 이주
+        {id:'ds-v4p',name:'V4 Pro (1.6T MoE)',m:'deepseek-v4-pro',tag:'best',nsfw:true},
+        {id:'ds-v4f',name:'V4 Flash (1M ctx)',m:'deepseek-v4-flash',tag:'hot',nsfw:true},
     ] },
     xai: { name:'🤖 xAI (Grok)', color:'xai', nsfw:'yes', models:[
-        {id:'grk420r',name:'Grok 4.20 (추론)',m:'grok-4.20-0309-reasoning',tag:'best',nsfw:true},
-        {id:'grk420n',name:'Grok 4.20 (비추론)',m:'grok-4.20-0309-non-reasoning',tag:'new',nsfw:true},
-        {id:'grk4',name:'Grok 4',m:'grok-4-0709',tag:'hot',nsfw:true},
-        {id:'grk41r',name:'Grok 4.1 Fast (추론)',m:'grok-4-1-fast-reasoning',tag:'fast',nsfw:true},
-        {id:'grk41n',name:'Grok 4.1 Fast',m:'grok-4-1-fast-non-reasoning',tag:'fast',nsfw:true},
+        // 2026-08 감사: grok-4-0709 / grok-4-fast / grok-4-1-fast / grok-3 → 2026-05-15 은퇴 (요청 시 4.3으로 리다이렉트)
+        {id:'grk45',name:'Grok 4.5 (플래그십)',m:'grok-4.5',tag:'best',nsfw:true},
+        {id:'grk43',name:'Grok 4.3 (1M ctx, $1.25)',m:'grok-4.3',tag:'hot',nsfw:true},
+        {id:'grk420r',name:'Grok 4.20 (추론, 2M ctx)',m:'grok-4.20-reasoning',nsfw:true},
+        {id:'grk420n',name:'Grok 4.20 (비추론)',m:'grok-4.20-non-reasoning',tag:'fast',nsfw:true},
     ]},
     openai: { name:'🤖 OpenAI', color:'openai', nsfw:'no', models:[
-        {id:'oai-gpt54',name:'GPT-5.4',m:'gpt-5.4',tag:'best',nsfw:false},
-        {id:'oai-gpt54m',name:'GPT-5.4 Mini',m:'gpt-5.4-mini',tag:'hot',nsfw:false},
-        {id:'oai-gpt54n',name:'GPT-5.4 Nano',m:'gpt-5.4-nano',tag:'fast',nsfw:false},
+        // 2026-08 감사: GPT-5.6 세대 (Terra=플래그십, Luna=경량 / 7월 30일부 대폭 인하)
+        {id:'oai-gpt56t',name:'GPT-5.6 Terra',m:'gpt-5.6-terra',tag:'best',nsfw:false},
+        {id:'oai-gpt56l',name:'GPT-5.6 Luna (-80%↓)',m:'gpt-5.6-luna',tag:'hot',nsfw:false},
+        {id:'oai-gpt54',name:'GPT-5.4 (레거시)',m:'gpt-5.4',tag:'fast',nsfw:false},
     ]},
     anthropic: { name:'🧠 Claude', color:'anthropic', nsfw:'no', models:[
+        // 2026-08 감사: Fable 5 / Opus 4.8 / Sonnet 4.6 / Haiku 4.5 가 현역 라인업
         {id:'ant-fable5',name:'Fable 5 🏛️',m:'claude-fable-5',tag:'best',nsfw:false},
         {id:'ant-opus48',name:'Opus 4.8',m:'claude-opus-4-8',tag:'hot',nsfw:false},
-        {id:'ant-opus46',name:'Opus 4.6',m:'claude-opus-4-6',nsfw:false},
-        {id:'ant-opus',name:'Opus 4',m:'claude-opus-4-20250514',tag:'hot',nsfw:false},
-        {id:'ant-sonnet45',name:'Sonnet 4.5',m:'claude-sonnet-4-5-20250929',tag:'new',nsfw:false},
-        {id:'ant-sonnet',name:'Sonnet 4',m:'claude-sonnet-4-20250514',nsfw:false},
-        {id:'ant-haiku',name:'Haiku 3.5',m:'claude-3-5-haiku-20241022',tag:'fast',nsfw:false},
+        {id:'ant-sonnet46',name:'Sonnet 4.6',m:'claude-sonnet-4-6',tag:'new',nsfw:false},
+        {id:'ant-haiku45',name:'Haiku 4.5',m:'claude-haiku-4-5-20251001',tag:'fast',nsfw:false},
     ]},
     or: { name:'🌐 OpenRouter', color:'openrouter', nsfw:'partial', models:[
         // ★★ 무료 — 2026.04 확인
@@ -5664,10 +5663,12 @@ const TEXT_PROVIDERS = {
         {id:'or-llama33f',name:'Llama 3.3 70B 🆓',m:'meta-llama/llama-3.3-70b-instruct:free',tag:'fast',nsfw:true},
         {id:'or-gptoss120f',name:'GPT-OSS 120B 🆓',m:'openai/gpt-oss-120b:free',tag:'hot',nsfw:true},
         {id:'or-mm25f',name:'MiniMax M2.5 🆓',m:'minimax/minimax-m2.5:free',tag:'fast',nsfw:true},
-        // ★★ 저렴 ($0.05~$2) — 검열 적고 가성비 좋은 순
-        {id:'or-dsv32',name:'DS V3.2 $0.14',m:'deepseek/deepseek-v3.2',tag:'best',nsfw:true},
-        {id:'or-dsv32s',name:'DS V3.2 Speciale $0.14',m:'deepseek/deepseek-v3.2-speciale',tag:'hot',nsfw:true},
-        {id:'or-dsr1',name:'DeepSeek R1 $0.55',m:'deepseek/deepseek-r1',tag:'hot',nsfw:true},
+        // ★★ 저렴 ($0.05~$2) — 검열 적고 가성비 좋은 순 (2026-08 슬러그 검증)
+        {id:'or-dsv4f',name:'DS V4 Flash $0.08 (1M ctx)',m:'deepseek/deepseek-v4-flash',tag:'best',nsfw:true},
+        {id:'or-dsv4f31',name:'DS V4 Flash 0731 $0.09',m:'deepseek/deepseek-v4-flash-0731',tag:'new',nsfw:true},
+        {id:'or-dsv4p',name:'DS V4 Pro $0.42 (1.6T)',m:'deepseek/deepseek-v4-pro',tag:'hot',nsfw:true},
+        {id:'or-qw38max',name:'Qwen3.8 Max $2 (2.4T)',m:'qwen/qwen3.8-max',tag:'new',nsfw:true},
+        {id:'or-dsv32',name:'DS V3.2 $0.21 (레거시)',m:'deepseek/deepseek-v3.2',nsfw:true},
         {id:'or-seed16f',name:'Seed 1.6 Flash $0.05',m:'bytedance/seed-1.6-flash',tag:'fast',nsfw:true},
         {id:'or-seed16',name:'Seed 1.6 $0.5',m:'bytedance/seed-1.6',tag:'hot',nsfw:true},
         {id:'or-kimi',name:'Kimi K2.5 $0.38',m:'moonshotai/kimi-k2.5',tag:'hot',nsfw:true},
@@ -5680,34 +5681,31 @@ const TEXT_PROVIDERS = {
         {id:'or-mistral',name:'Mistral Large 3 $2',m:'mistralai/mistral-large-2512',nsfw:true},
         {id:'or-devstral',name:'Devstral (코딩) $1',m:'mistralai/devstral-2507',tag:'hot',nsfw:false},
         // ★★ 프리미엄 ($2.5+) — 최고 성능
-        {id:'or-g54',name:'GPT-5.4 $2.5',m:'openai/gpt-5.4',tag:'best',nsfw:false},
+        {id:'or-g56t',name:'GPT-5.6 Terra',m:'openai/gpt-5.6-terra',tag:'best',nsfw:false},
         {id:'or-fable5',name:'Claude Fable 5 $10 🏛️',m:'anthropic/claude-fable-5',tag:'best',nsfw:false},
         {id:'or-opus48',name:'Claude Opus 4.8 $5',m:'anthropic/claude-opus-4.8',tag:'hot',nsfw:false},
-        {id:'or-c46s',name:'Claude Sonnet 4.6 $3',m:'anthropic/claude-sonnet-4-6-20250514',tag:'hot',nsfw:false},
-        {id:'or-grok3',name:'Grok 3 $3',m:'x-ai/grok-3-beta',tag:'hot',nsfw:true},
+        {id:'or-c46s',name:'Claude Sonnet 4.6 $3',m:'anthropic/claude-sonnet-4.6',tag:'hot',nsfw:false},
+        {id:'or-grok43',name:'Grok 4.3 $1.25 (1M ctx)',m:'x-ai/grok-4.3',tag:'hot',nsfw:true},
         {id:'or-gemini31p',name:'Gemini 3.1 Pro $2.5',m:'google/gemini-3.1-pro',tag:'best',nsfw:false},
         {id:'or-perplx',name:'Perplexity Sonar $1',m:'perplexity/sonar-pro',tag:'hot',nsfw:false},
     ]},
     zai: { name:'🧠 Z.ai', color:'zai', nsfw:'partial', models:[
-        {id:'zai-glm5',name:'GLM-5',m:'glm-5',tag:'best',nsfw:true},
-        {id:'zai-glm5c',name:'GLM-5 Code',m:'glm-5-code',tag:'hot',nsfw:false},
-        {id:'zai-glm47',name:'GLM-4.7',m:'glm-4.7',tag:'hot',nsfw:true},
+        // 2026-08 감사: GLM-5.2 (6/16 출시, 1M ctx) 가 현 플래그십. GLM-5.5 는 8월 출시설만 있음 (미확정)
+        {id:'zai-glm52',name:'GLM-5.2 (1M ctx)',m:'glm-5.2',tag:'best',nsfw:true},
+        {id:'zai-glm51',name:'GLM-5.1',m:'glm-5.1',tag:'hot',nsfw:true},
+        {id:'zai-glm5',name:'GLM-5',m:'glm-5',nsfw:true},
+        {id:'zai-glm5c',name:'GLM-5 Code',m:'glm-5-code',nsfw:false},
+        {id:'zai-glm47',name:'GLM-4.7',m:'glm-4.7',nsfw:true},
         {id:'zai-glm47fx',name:'GLM-4.7 FlashX',m:'glm-4.7-flashx',tag:'fast',nsfw:true},
         {id:'zai-glm47f',name:'GLM-4.7 Flash',m:'glm-4.7-flash',tag:'free',nsfw:true},
-        {id:'zai-glm46',name:'GLM-4.6',m:'glm-4.6',nsfw:true},
-        {id:'zai-glm45',name:'GLM-4.5',m:'glm-4.5',nsfw:true},
-        {id:'zai-glm45a',name:'GLM-4.5 Air',m:'glm-4.5-air',tag:'fast',nsfw:true},
-        {id:'zai-glm45f',name:'GLM-4.5 Flash',m:'glm-4.5-flash',tag:'free',nsfw:true},
-        {id:'zai-glm32b',name:'GLM-4 32B',m:'glm-4-32b-0414-128k',tag:'fast',nsfw:true},
     ]},
     dashscope: { name:'🐉 Qwen (DashScope)', color:'dashscope', nsfw:'partial', models:[
-        {id:'ds-qw36p',name:'Qwen 3.6 Plus',m:'qwen3.6-plus',tag:'best',nsfw:true},
-        {id:'ds-qw35p',name:'Qwen 3.5 Plus',m:'qwen3.5-plus',tag:'hot',nsfw:true},
+        // 2026-08 감사: Qwen3.8-Max (8/3 정식 출시, 2.4T MoE, 1M ctx, $2/$6) — 신규 계정 90일 1M토큰 무료
+        {id:'ds-qw38max',name:'Qwen3.8 Max (2.4T) 🆕',m:'qwen3.8-max',tag:'best',nsfw:true},
+        {id:'ds-qw37max',name:'Qwen3.7 Max',m:'qwen3.7-max',tag:'hot',nsfw:true},
+        {id:'ds-qw36p',name:'Qwen 3.6 Plus',m:'qwen3.6-plus',tag:'hot',nsfw:true},
         {id:'ds-qw35f',name:'Qwen 3.5 Flash',m:'qwen3.5-flash',tag:'fast',nsfw:true},
-        {id:'ds-qw3max',name:'Qwen3 Max',m:'qwen3-max',tag:'hot',nsfw:true},
-        {id:'ds-qwplus',name:'Qwen Plus',m:'qwen-plus',tag:'fast',nsfw:true},
-        {id:'ds-qw3235',name:'Qwen3 235B MoE',m:'qwen3-235b-a22b',nsfw:true},
-        {id:'ds-qwcoder',name:'Qwen3 Coder Plus',m:'qwen3-coder-plus',tag:'new',nsfw:false},
+        {id:'ds-qwcoder',name:'Qwen3 Coder Plus',m:'qwen3-coder-plus',nsfw:false},
     ]},
 };
 
@@ -5743,7 +5741,7 @@ async function fetchExchangeRate() {
 // ★ 모델별 USD 가격 (1장당)
 const IMG_PRICE_USD = {
     // 무료
-    'nai': 0, 'gem-3-pro': 0, 'gem-31-flash': 0, 'gem-flash': 0, 'gem-imagen4': 0, 'gem-imagen4f': 0,
+    'nai': 0, 'gem-3-pro': 0, 'gem-31-flash': 0, 'gem-31-lite': 0,
     'zai-cogview4': 0, 'zai-glmimg': 0,
     // Civitai (Buzz 기반, 1장 약 5-10 Buzz ≈ $0.005-0.01)
     'civ-pdv6': 0.005, 'civ-wai16': 0.005, 'civ-wai15': 0.005, 'civ-hassaku': 0.005,
@@ -5767,7 +5765,6 @@ const IMG_PRICE_USD = {
     // Grok
     'grok-imagine': 0.07,
     'grok-2img': 0.07,
-    'grok-imgpro': 0.10,
     // Venice (USD per image)
 };
 
@@ -5810,13 +5807,13 @@ function applyPriceLabels() {
 
 const IMG_PROVIDERS = {
     // ═══ 🆓 무료 (FREE) — 추천! ═══
+    // NAI Diffusion V5 는 2026-07 말 현재 클로즈드 테스트 중 (일본어 텍스트/다중캐릭 강화) — 공개되면 여기 추가
     nai: { name:'🎨 NovelAI [월$25 무제한]', color:'novelai', models:[{id:'nai',name:'NAI V4.5',tag:'hot'}] },
     gemini: { name:'💎 Gemini [무료!]', color:'gemini', models:[
-        {id:'gem-3-pro', name:'Gemini 3 Pro', m:'gemini-3-pro-image-preview', tag:'hot'},
+        // 2026-08 감사: Imagen 전 모델 8/17 서비스 종료, 2.5 Flash Image 도 폐기 예정 → Nano Banana GA 라인업으로 전환
+        {id:'gem-3-pro', name:'NanoBanana Pro (Gemini 3 Pro)', m:'gemini-3-pro-image', tag:'hot'},
         {id:'gem-31-flash', name:'NanoBanana 2 (3.1 Flash)', m:'gemini-3.1-flash-image', tag:'new'},
-        {id:'gem-flash', name:'Gemini 2.5 Flash', m:'gemini-2.5-flash-image', tag:'hot'},
-        {id:'gem-imagen4', name:'Imagen 4', m:'imagen-4.0-generate-001', tag:'hot'},
-        {id:'gem-imagen4f', name:'Imagen 4 Fast', m:'imagen-4.0-fast-generate-001', tag:'fast'},
+        {id:'gem-31-lite', name:'NanoBanana 2 Lite', m:'gemini-3.1-flash-lite-image', tag:'fast'},
     ]},
     zai: { name:'🧠 Z.ai [무료!]', color:'zai', models:[
         {id:'zai-cogview4',name:'CogView-4',m:'cogView-4-250304',tag:'hot'},
@@ -5886,8 +5883,8 @@ const IMG_PROVIDERS = {
         {id:'krea-rw4',name:'Runway Gen-4 💸💸',m:'runway-gen-4'},
     ]},
     grok: { name:'🚀 Grok', color:'grok', models:[
+        // 2026-08 감사: grok-imagine-image-pro 는 2026-05-15 은퇴 목록에 포함 → 제거
         {id:'grok-imagine',name:'Grok Imagine (Aurora)',m:'grok-imagine-image',tag:'best'},
-        {id:'grok-imgpro',name:'Grok Imagine Pro',m:'grok-imagine-image-pro',tag:'new'},
     ]},
 };
 
@@ -7603,11 +7600,11 @@ async function genNovelAI(prompt) {
 }
 
 // Gemini Image (Flash / Pro)
-async function genGeminiFlash(prompt) {
+async function genGeminiFlash(prompt, modelOverride) {
     // Unified image generation for Gemini models.
     const googleKey = getKey('gemini');
-    // Default to the selected model; fallback to 2.5 Flash image if none selected.
-    const model = document.getElementById('gemModel')?.value || 'gemini-2.5-flash-image';
+    // Grid에서 고른 모델(ai.m) 우선 → 드롭다운 → NanoBanana 2 폴백 (2.5-flash-image 폐기)
+    const model = modelOverride || document.getElementById('gemModel')?.value || 'gemini-3.1-flash-image';
     const aspectRatio = document.getElementById('gemAspect')?.value || '3:4';
     // Sanitize the prompt and limit length
     const cleanPrompt = prompt.replace(/[{}[\]<>]/g, '').substring(0, 1800);
@@ -8534,8 +8531,8 @@ async function callImg(ai, prompt) {
         switch(ai.p) { 
             case 'nai': return await genNovelAI(prompt);
             case 'gemini': 
-                if (ai.m && ai.m.startsWith('imagen-')) return await genImagen4(prompt, ai.m);
-                return await genGeminiFlash(prompt);
+                // Imagen 라우팅 제거 (2026-08-17 서비스 종료) — Nano Banana 계열은 전부 generateContent 경로
+                return await genGeminiFlash(prompt, ai.m);
             case 'poe': return await genPoe(prompt, ai.m);
             case 'krea': return await genKrea(prompt, ai.m);
             case 'civitai': return await genCivitai(prompt, ai.m);
@@ -11485,7 +11482,7 @@ function jpAutoSelectAI() {
         if (cb) { cb.checked = true; cb.closest('.ai-cb').classList.add('sel'); }
     });
     // Image: Gemini Flash (무료), Z.ai CogView (무료)
-    const imgTargets = ['gem-flash','gem-3-pro','zai-cogview4'];
+    const imgTargets = ['gem-31-flash','gem-3-pro','zai-cogview4'];
     imgTargets.forEach(id => {
         const cb = document.querySelector(`#igrid .ai-cb[data-id="${id}"] input`);
         if (cb) { cb.checked = true; cb.closest('.ai-cb').classList.add('sel'); }
@@ -11639,7 +11636,7 @@ function renderJPCards(cards) {
     // ★ 이미지 항상 생성! 선택된 AI 없으면 자동 Gemini fallback
     // ★ ⚙️ AI설정의 공유 Image AI 사용
     let selImgs = getSelectedImageAIs().map(m => ({p:m.p, id:m.id}));
-    if (!selImgs.length) selImgs = [{p:'gemini', id:'gem-flash'}]; // fallback
+    if (!selImgs.length) selImgs = [{p:'gemini', id:'gem-31-flash', m:'gemini-3.1-flash-image'}]; // fallback
     cards.forEach((c, i) => generateJPCardImage(c.image_prompt || c.japanese, i, selImgs));
 }
 
