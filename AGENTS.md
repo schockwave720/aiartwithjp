@@ -55,10 +55,11 @@ PIN은 어디에도 저장하지 않는다. 금고 키를 입력 칸이나 평�
 
 ## NovelAI 메모 (틀리기 쉬운 곳)
 
-- 모든 NAI 호출은 옛 모양(V4.5, `params_version:3`)으로 요청을 만들고 `naiFetch(requestBody)`에 넘긴다. **모델별 변환은 `naiFetch`만 안다.**
-- V5(`nai-diffusion-5-*`): `params_version:4`, `parameters.prompt` 필요, Vibe 계열 칸 없음. 절약(`-full-medium`)은 14스텝·Euler A 고정, 참조 불가.
-- 참조 이미지는 `applyNAIReference`가 예약만 하고(`params.__ref`, 열거 안 됨) `naiFetch`가 포장한다. V5 정밀 참조는 **multipart**(JSON은 `request` 조각, 이미지는 `director_ref_N` 조각 + `director_reference_images_cached`). 거절되면 V5 JSON → V4.5 캐릭터 참조 → 참조 없이, 순서로 물러나고 로그에 남긴다.
-- Vibe Transfer는 V5에 없다 → V4.5로 보낸다.
+- **NAI는 V5 Full(`nai-diffusion-5-full`) 하나만 쓴다. V4.5·Curated·절약(medium) 모델과 Vibe Transfer는 사용자 지시(2026-12-23)로 없앴다. 되살리지 마라.** (그림발굴도 같은 방침)
+- **Fast = 같은 V5 Full을 스텝만 줄인 것.** 명부의 `nai-f22`·`nai-f20`·`nai-f16`·`nai-f14`는 `steps` 칸을 달고 있고, `callImg`가 `genNovelAI(prompt, m, steps)`로 넘겨 NAI 설정의 Steps를 덮어쓴다. Full은 설정의 Steps(기본 28) 그대로. 스텝 칸을 늘리려면 명부에 한 줄 + `IMG_PRICE_USD`에 0.
+- 크게 보기 창의 재생성들(설정 재생성·사이즈 랜덤·Seed·작가 바꾸기)은 그 창의 Steps 칸을 따른다(`naiModalSteps`). Fast로 그린 그림은 창이 열릴 때 그 스텝이 미리 들어간다. 이름표는 `naiLastName()`이 방금 쏜 스텝으로 정한다.
+- 모든 NAI 호출은 옛 모양(`params_version:3`)으로 요청을 만들고 `naiFetch(requestBody)`에 넘긴다. **V5 모양(`params_version:4`, `parameters.prompt`, Vibe 칸 없음)으로 바꾸는 건 `naiFetch`만 한다.** 명부에 없는 모델 이름이 넘어오면 V5 Full로 그린다(붙여넣기로 들인 NAI 모델만 예외).
+- 참조 이미지는 `applyNAIReference`가 예약만 하고(`params.__ref`, 열거 안 됨) `naiFetch`가 포장한다. V5 정밀 참조(인물+화풍 / 인물만 / 화풍만 / 의상만, 세기 0.5~5, "같은 옷")는 **multipart**(JSON은 `request` 조각, 이미지는 `director_ref_N` 조각 + `director_reference_images_cached`). 거절되면 V5 JSON 방식 → 참조 없이, 순서로 물러나고 로그에 남긴다. V4.5로는 가지 않는다.
 - 429·5xx는 최대 4번 쉬었다 다시.
 
 ## 검증하는 법
@@ -70,7 +71,7 @@ PIN은 어디에도 저장하지 않는다. 금고 키를 입력 칸이나 평�
 
 ## 버전 올릴 때
 
-`APP_VER` 상수 + `<title>` + `#verBadge` + 부팅 로그 한 줄(`#logc`) + EXIF Reader 제목 + `app_version` + 푸터. (`v1223-1630`으로 검색하면 다 나온다.)
+`APP_VER` 상수 + `<title>` + `#verBadge` + 부팅 로그 한 줄(`#logc`) + EXIF Reader 제목 + `app_version` + 푸터. (`v1223-1700`으로 검색하면 다 나온다.)
 
 ## 확인 못 하고 넣은 것 (2026-12-23) — 사용자의 📡 연결 확인이 걸러 낸다
 
@@ -79,4 +80,5 @@ PIN은 어디에도 저장하지 않는다. 금고 키를 입력 칸이나 평�
 - 가격: 글 모델은 Gemini 4·GPT-6·Claude 5.6·Grok 4.7만 회사 문서 값. Krea 값은 Krea 모델 목록의 '최저가', Civitai 값은 옛 명부의 어림값. 나머지는 비워 뒀다.
 - xAI·Meta·DashScope가 브라우저 직통(CORS)을 받는지는 모른다 — 막히면 OpenRouter의 같은 모델로 돌아가게 해 뒀다.
 - NAI V5 요청 모양은 그림책(12/18 실사용 수정)에서 옮겼다. 이 앱에서 진짜 키로 쏴 본 적은 없다.
+- NAI Fast(스텝 22·20·16·14)는 V5 Full에 스텝만 줄여 보내는 것이다. V5가 낮은 스텝에서 어떤 그림을 내는지는 써 봐야 안다.
 - Krea 새 모델들(`google/nano-banana-3`, `bfl/flux-3.1-image` 등)의 요청 모양(비율 vs 가로세로)은 Krea 3·2, Z Image만 문서로 확인. 나머지는 한쪽이 거절되면 다른 쪽으로 다시 보내고, 통한 쪽을 기억한다.
